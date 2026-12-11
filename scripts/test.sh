@@ -258,7 +258,7 @@ cp tests/external_consumer/invalid.test.km "$consumer_dir/tests/.hidden/"
 cp tests/external_consumer/invalid.test.km "$consumer_dir/tests/node_modules/"
 
 cd "$consumer_dir"
-"$keika_command" deps add --offline --replace ../library github.com/puffball1567/vasest@v0.1.1
+"$keika_command" deps add --offline --replace ../library github.com/puffball1567/vasest@v0.1.2
 "$keika_command" check tests/passing.test.km
 "$keika_command" check tests/throws.test.km
 "$keika_command" check tests/tempdir.test.km
