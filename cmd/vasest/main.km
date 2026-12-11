@@ -1360,7 +1360,7 @@ function run(args: bstring[]): int {
       return 0;
     }
     if (argument == "--version") {
-      fmt.Println("vasest 0.1.1");
+      fmt.Println("vasest 0.1.2");
       return 0;
     }
     if (argument == "--include") {

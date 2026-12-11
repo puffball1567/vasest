@@ -4,27 +4,27 @@ Vasest is an early testing framework for Kinmokusei applications and libraries. 
 
 ## Requirements
 
-- Kinmokusei v0.4.12 or later for this source tree
+- Kinmokusei v0.4.12 or later for this source tree. CI tests v0.4.12 and v0.4.15 on Linux and macOS.
 - Go 1.23 or later
 
 Go paths, error messages, and table naming callbacks use `bstring`. Suite and
 case registration checks names for valid UTF-8. Use `null` for omitted
 Kinmokusei callbacks.
 
-## Install v0.1.1
+## Install v0.1.2
 
-Download the archive for your operating system and architecture from the [v0.1.1 release](https://github.com/puffball1567/vasest/releases/tag/v0.1.1). Extract it and put the `vasest` executable on your `PATH`. Run `vasest --version` to verify the installation. The CLI uses Kinmokusei v0.4.12 or later and Go 1.23 or later to compile and run tests.
+Download the archive for your operating system and architecture from the [v0.1.2 release](https://github.com/puffball1567/vasest/releases/tag/v0.1.2). Extract it and put the `vasest` executable on your `PATH`. Run `vasest --version` to verify the installation. The CLI uses Kinmokusei v0.4.12 or later and Go 1.23 or later to compile and run tests.
 
 In your Kinmokusei application project, add the matching library:
 
 ```sh
-keika deps add github.com/puffball1567/vasest@v0.1.1
+keika deps add github.com/puffball1567/vasest@v0.1.2
 ```
 
 Use `vasest` as its import alias. For a source installation, clone the release and build the runner:
 
 ```sh
-git clone --branch v0.1.1 https://github.com/puffball1567/vasest.git
+git clone --branch v0.1.2 https://github.com/puffball1567/vasest.git
 cd vasest
 mkdir -p build
 keika deps lock
@@ -1249,7 +1249,7 @@ Artifacts support filters, sharding, shuffling, bail, timeouts, all reporters, a
 
 When combined with `--coverage`, the artifact manifest links to the coverage run. Each file with available counters also receives an additional `coverage.out` whose generated-package paths refer to its archived source, and a standalone `coverage.html`. The original raw coverage data and profile remain unchanged. The retained profile works with `go tool cover -func` and `-html` after later compiler writes. Additional Go packages selected through `-coverpkg` retain their original source references; their sources must remain resolvable for HTML generation. These reports still measure generated Go, and separate executable profiles remain separate.
 
-Every watch iteration retains a separate artifact run. Generated sources are stored under the hidden `.source` directory, and the other artifact file types are excluded from watch scans, so an artifact directory inside the project does not trigger extra runs. Old runs are retained until the user removes them. Source capture currently follows Kinmokusei 0.4.3's `.kinmokusei/gen/generated.go` layout and protects builds within one runner process; independent compiler/runner processes sharing that directory still need separate project copies.
+Every watch iteration retains a separate artifact run. Generated sources are stored under the hidden `.source` directory, and the other artifact file types are excluded from watch scans, so an artifact directory inside the project does not trigger extra runs. Old runs are retained until the user removes them. Source capture reads Kinmokusei's `.kinmokusei/gen/generated.go` and protects builds within one runner process; independent compiler/runner processes sharing that directory still need separate project copies.
 
 `--watch` runs the selected tests immediately, then repeats them when source, package configuration, or snapshots change. It scans the current project directory recursively for `.km`, `.go`, and `.snap` files, plus `go.mod`, `go.sum`, `kinmokusei.toml`, and `kinmokusei.lock`. A test input outside the current directory also adds its directory to the scan. Hidden directories, `node_modules`, `vendor`, `build`, and `dist` are excluded. Regular file links are watched by their target contents, including target deletion and restoration; directory links and special files are skipped. Other test data and dependencies outside these roots are not watched.
 
@@ -1271,7 +1271,7 @@ JSON suite events include these failure entries. Text output adds phase labels f
 
 Assertion diagnostics use native `%#v` formatting when the argument type and size give the formatter a bounded traversal. Other values show their native type followed by `<possible cyclic value or diagnostic traversal limit>`. The summary can also appear for acyclic values whose shape cannot be bounded, such as a generic value containing a dynamic interface. Explicit `GoString` and `Format` methods on supported argument types retain their Go behavior. Matchers still compare the original values using their documented equality rules.
 
-`TestLocation { file, line, source }` records an assertion's actual call site. `source: "go"` identifies a Go runtime position; with Kinmokusei 0.4.3 this normally points into `generated.go`. A compiler-provided line directive referring to `.km` produces `source: "kinmokusei"`. Positions are retained through standard wrapped/joined errors and in setup, fixture, hook, and cleanup failures. `waitFor` keeps its last failed assertion's location; if the last error has no location, it reports the `waitFor` call site. Ordinary thrown errors have an empty location unless annotated. An unavailable position is `{ file: "", line: 0, source: "" }`, and earlier reports that omit `location` remain accepted.
+`TestLocation { file, line, source }` records an assertion's actual call site. `source: "go"` identifies a Go runtime position, typically in `generated.go`. A compiler-provided line directive referring to `.km` produces `source: "kinmokusei"`. Positions are retained through standard wrapped/joined errors and in setup, fixture, hook, and cleanup failures. `waitFor` keeps its last failed assertion's location; if the last error has no location, it reports the `waitFor` call site. Ordinary thrown errors have an empty location unless annotated. An unavailable position is `{ file: "", line: 0, source: "" }`, and earlier reports that omit `location` remain accepted.
 
 To attach a position supplied by the test author, import `withTestLocation` and wrap a callback:
 
