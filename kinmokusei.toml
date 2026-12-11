@@ -1,6 +1,6 @@
 [project]
 name = "vasest"
-version = "0.1.1"
+version = "0.1.2"
 go-module = "github.com/puffball1567/vasest"
 go-version = "1.23"
 
